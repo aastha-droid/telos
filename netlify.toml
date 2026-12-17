@@ -1,0 +1,10 @@
+# Netlify settings for Telos.
+# It's a plain static site: no build step, publish the folder as-is.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

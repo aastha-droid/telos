@@ -1,0 +1,5 @@
+# local editor / Claude Code config
+.claude/
+.netlify/
+# backups you export from the app
+telos-backup-*.json
