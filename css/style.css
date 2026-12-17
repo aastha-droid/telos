@@ -503,3 +503,6 @@ select.in { appearance: none; padding-right: 28px;
 .btn-col { display: grid; gap: 8px; margin-top: 12px; }
 .card.inset { margin-top: 12px; background: var(--card-2); }
 textarea.in { width: 100%; resize: vertical; font-family: var(--font); }
+.advanced { margin-top: 12px; }
+.advanced summary { font-size: 12px; color: var(--faint); cursor: pointer; width: max-content; }
+.advanced[open] summary { margin-bottom: 6px; }

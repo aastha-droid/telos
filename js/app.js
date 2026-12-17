@@ -805,7 +805,7 @@
 
     const sheetNote = sheet.status === 'loading' ? '<p class="muted small">Loading the exam sheet…</p>'
       : sd ? `<p class="muted small">From “${esc(sd.title || 'exam sheet')}”${sd.updated ? ` · ${esc(sd.updated)}` : ''}${sheet.source === 'uploaded' ? ' · your uploaded file' : ''}. Always double-check with the official notice.</p>`
-      : `<p class="muted small">${esc(sheet.error || 'No exam sheet is published right now.')} You can still add exam dates yourself in COURSES, or upload the sheet the university emailed you.</p>`;
+      : `<p class="muted small">${esc(sheet.error || 'No exam sheet is published right now.')} You can add exam dates yourself below.</p>`;
 
     const search = sd ? `<section class="card">
         <h2>Add your courses</h2>
@@ -841,10 +841,7 @@
       <section class="card">
         <h2>Exam sheet</h2>
         ${sheetNote}
-        <div class="btn-row">
-          <button class="btn small" data-action="upload-sheet">Upload a sheet</button>
-          ${sheet.source === 'uploaded' ? '<button class="btn small" data-action="clear-sheet">Use the published sheet</button>' : ''}
-        </div>
+        ${sheet.source === 'uploaded' ? '<div class="btn-row"><button class="btn small" data-action="clear-sheet">Go back to the official sheet</button></div>' : ''}
         <details class="exam-edit"><summary>Midterms and dates you add yourself</summary>
           ${s.courses.length ? s.courses.map((c) => ['mid', 'final'].map((kind) => {
             const ex = c.exams[kind];
@@ -857,6 +854,11 @@
                 ${fld('Room', input('exam', 'room', ids, ex.room))}
               </div></div>`;
           }).join('')).join('') : '<p class="muted small">Add a course first.</p>'}
+        </details>
+        <details class="advanced"><summary>Advanced</summary>
+          <p class="muted small">You don't need this. The official sheet loads for everyone automatically.
+            Only use it if you have a newer exam sheet than the one shown above. It's used in this browser only.</p>
+          <button class="btn small" data-action="upload-sheet">Use my own sheet file</button>
         </details>
       </section>`;
   }
