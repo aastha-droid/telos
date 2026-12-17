@@ -1,9 +1,11 @@
 # Telos
 
-**Your ULAB exam routine in one tap.** Type a course code, tap your section, and you get
-dates, rooms, invigilating faculty, a countdown, and how much time you have between
-exams (with a warning when two are back-to-back). Optional extras: enter your marks to see
-what you need on the final, and see your projected GPA and CGPA.
+**A CGPA and grade planner for ULAB students.** See where your CGPA is heading before
+results come out (best, likely and worst case), what you need on every final to reach the
+grade you want, what it takes to hit a goal CGPA, and what a retake would do.
+
+Also: your exam routine in one tap. Type a course code, tap your section, and get dates,
+rooms, faculty, a countdown, and how much time you have between exams.
 
 Plain HTML, CSS and JavaScript. No backend, no login, no API keys.
 Everything a student types stays in their own browser (localStorage).

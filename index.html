@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Telos &mdash; ULAB exam routine and grade planner</title>
-  <meta name="description" content="Your ULAB exam routine in one tap: dates, rooms, countdowns and the gap between exams. Plus what you need on the final, and your projected CGPA.">
+  <title>Telos &mdash; CGPA and grade planner for ULAB</title>
+  <meta name="description" content="Plan your CGPA: see what you need on every quiz and final to reach your goal grade, project your GPA and CGPA, test retakes, and see your exam routine.">
   <meta name="theme-color" content="#f3efe6">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317304d'/%3E%3Cpath d='M20 18h24M22 22h20M24 22v22M32 22v22M40 22v22M20 46h24' stroke='%23e8cf8a' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -35,6 +35,16 @@
 
   <!-- Bottom tab bar -->
   <nav class="tabbar" aria-label="Sections">
+    <button data-action="tab" data-tab="gpa">
+      <!-- Nike: a victory laurel wreath -->
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20.5C5 19 3 15.5 3.5 11.5S6 5 8 4M15 20.5c4-1.5 6-5 5.5-9S18 5 16 4M9 20.5l3-1.5 3 1.5"/><path d="M4 15c1.6.1 2.8-.6 3.3-2M3.6 11c1.5.4 2.8-.1 3.6-1.4M5 7.3c1.3.6 2.6.4 3.6-.6M20 15c-1.6.1-2.8-.6-3.3-2M20.4 11c-1.5.4-2.8-.1-3.6-1.4M19 7.3c-1.3.6-2.6.4-3.6-.6"/></g></svg>
+      <span>CGPA</span>
+    </button>
+    <button data-action="tab" data-tab="courses">
+      <!-- a papyrus scroll -->
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 4h11a2 2 0 0 1 2 2v1h-4M7 4a2 2 0 0 0-2 2v12a2 2 0 0 1-2 2h11a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2M3 20a2 2 0 0 0 2-2M8.5 9h5M8.5 12.5h5M8.5 16h3"/></svg>
+      <span>COURSES</span>
+    </button>
     <button data-action="tab" data-tab="exams">
       <!-- Chronos: an hourglass -->
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 3h14M5 21h14M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9M9.5 18.5h5"/></svg>
@@ -45,16 +55,6 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6.5 16a5.5 5.5 0 0 1 11 0M12 5v2.5M4.9 8.9l1.8 1.8M19.1 8.9l-1.8 1.8M2.5 16h2M19.5 16h2M3 19.5c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/></svg>
       <span>TODAY</span>
     </button>
-    <button data-action="tab" data-tab="courses">
-      <!-- a papyrus scroll -->
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 4h11a2 2 0 0 1 2 2v1h-4M7 4a2 2 0 0 0-2 2v12a2 2 0 0 1-2 2h11a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2M3 20a2 2 0 0 0 2-2M8.5 9h5M8.5 12.5h5M8.5 16h3"/></svg>
-      <span>COURSES</span>
-    </button>
-    <button data-action="tab" data-tab="gpa">
-      <!-- Nike: a victory laurel wreath -->
-      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20.5C5 19 3 15.5 3.5 11.5S6 5 8 4M15 20.5c4-1.5 6-5 5.5-9S18 5 16 4M9 20.5l3-1.5 3 1.5"/><path d="M4 15c1.6.1 2.8-.6 3.3-2M3.6 11c1.5.4 2.8-.1 3.6-1.4M5 7.3c1.3.6 2.6.4 3.6-.6M20 15c-1.6.1-2.8-.6-3.3-2M20.4 11c-1.5.4-2.8-.1-3.6-1.4M19 7.3c-1.3.6-2.6.4-3.6-.6"/></g></svg>
-      <span>GPA</span>
-    </button>
   </nav>
 
   <div id="modal"></div>
@@ -64,10 +64,10 @@
   <input type="file" id="shotFile" accept="image/*" hidden>
 
   <!-- Order matters: math first, then data, then the UI -->
-  <script src="js/math.js?v=6"></script>
-  <script src="js/data.js?v=6"></script>
-  <script src="js/exams.js?v=6"></script>
-  <script src="js/urms.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/math.js?v=7"></script>
+  <script src="js/data.js?v=7"></script>
+  <script src="js/exams.js?v=7"></script>
+  <script src="js/urms.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

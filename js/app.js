@@ -20,7 +20,7 @@
 
   // UI-only state (not saved with your data)
   const ui = {
-    tab: localStorage.getItem('telos.tab') || 'exams',
+    tab: localStorage.getItem('telos.tab') || 'gpa',
     courseId: null,
     modal: localStorage.getItem('telos.welcomed') ? null : 'welcome',
     q: '',              // exam search box
@@ -950,8 +950,32 @@
     }
     const gradeOpts = M.DEFAULT_SCALE.map((r) => [r.letter, `${r.letter} (${r.gp.toFixed(2)})`]);
 
+    // nothing entered yet: show how to start instead of a page of zeros
+    if (!S.past.length && !prevCr && !s.courses.length) {
+      return `<section class="card hero">
+          <div class="eyebrow">Nikē · the road to victory</div>
+          <h1 class="title glow">Where is your CGPA heading?</h1>
+          <p class="hero-sub">Telos projects your semester GPA and CGPA before results come out, tells you what you need on each final, and shows what it takes to reach your goal.</p>
+        </section>
+        <section class="card">
+          <h2>Start in a minute</h2>
+          <div class="btn-col">
+            <button class="btn primary" data-action="open-import">Import my URMS Result page</button>
+            <button class="btn" data-action="load-demo">Try demo data</button>
+          </div>
+          <h3>Or type your current CGPA</h3>
+          <div class="grid4">
+            ${fld('CGPA now', input('settings', 'prevCGPA', {}, st.prevCGPA || '', { num: true, ph: '3.14' }))}
+            ${fld('Credits completed', input('settings', 'prevCredits', {}, st.prevCredits || '', { num: true, ph: '67' }))}
+            ${fld('Degree credits', input('settings', 'degreeCredits', {}, st.degreeCredits, { num: true }))}
+            ${fld('Goal CGPA', input('settings', 'goalCGPA', {}, st.goalCGPA, { num: true }))}
+          </div>
+          <p class="muted small">Then add this semester's courses in COURSES.</p>
+        </section>`;
+    }
+
     return `
-      <div class="section-head"><div><span class="myth">Nikē · the road to victory</span><h1 class="title glow">GPA · ${esc(s.name)}</h1></div>
+      <div class="section-head"><div><span class="myth">Nikē · the road to victory</span><h1 class="title glow">CGPA · ${esc(s.name)}</h1></div>
         <button class="btn ${s.finalsDone ? 'ghost' : 'primary'}" data-action="toggle-finals">${s.finalsDone ? 'Back to projections' : 'Finals done? Show real results'}</button></div>
 
       <section class="card hero">
@@ -1118,15 +1142,15 @@
     return sheetWrap('Welcome', `
       <div class="section-head"><div><span class="myth">τέλος · the goal</span><h2>Welcome to Telos</h2></div><button class="icon-btn" data-action="close-modal" aria-label="Close">×</button></div>
       <ol class="guide">
-        <li><b>See your exam routine.</b> Type a course code on the Exams page and tap your section. You get dates, rooms, a countdown, and how much time you have between exams.</li>
-        <li><b>Track your marks (optional).</b> In Courses, enter your quiz and midterm marks. Telos tells you exactly what you need on the final for the grade you want.</li>
-        <li><b>See your CGPA ahead of time.</b> The GPA tab projects your semester GPA and CGPA: best, likely and worst case.</li>
+        <li><b>See where your CGPA is heading.</b> Your semester GPA and CGPA, best, likely and worst case, before results come out. Set a goal CGPA and see exactly what it takes, or what a retake would do.</li>
+        <li><b>Know what you need in every course.</b> Enter your quiz and midterm marks. Telos tells you the exact marks you need on the final for the grade you want.</li>
+        <li><b>See your exam routine.</b> Tap your courses and get dates, rooms, a countdown, and how much time you have between exams.</li>
       </ol>
       <p class="muted small">Everything stays in this browser. Nothing is uploaded, and there's no login. Telos never asks for your URMS password.</p>
       <div class="btn-col">
-        <button class="btn primary" data-action="start-exams">Find my exams</button>
-        <button class="btn" data-action="open-import">Import from URMS (copy or screenshot)</button>
+        <button class="btn primary" data-action="open-import">Start with my URMS results (copy or screenshot)</button>
         <button class="btn" data-action="load-demo">Try demo data</button>
+        <button class="btn" data-action="start-exams">Just show my exams</button>
       </div>`);
   }
 
@@ -1173,7 +1197,7 @@
 
     $('semsel').innerHTML = select('cursem', 'id', {}, S.currentSemesterId, S.semesters.map((s) => [s.id, s.name]), { cls: 'sem-select', label: 'Semester' });
     learnTitles();
-    const view = { today: viewToday, courses: viewCourses, exams: viewExams, gpa: viewGPA }[ui.tab] || viewExams;
+    const view = { today: viewToday, courses: viewCourses, exams: viewExams, gpa: viewGPA }[ui.tab] || viewGPA;
     const banner = S.demo ? `<div class="demo-banner">You're looking at <b>demo data</b> (a sample ULAB student, sample marks). <button class="link" data-action="reset">Clear it and start mine</button></div>` : '';
     const footer = `<footer class="credit">Developed by <a href="https://github.com/aastha-droid" target="_blank" rel="noopener">Aastha</a> · <button class="link" data-action="open-guide">How it works</button></footer>`;
     $('main').innerHTML = `${banner}<div class="view ${ui.animate ? 'enter' : ''}">${view()}</div>${footer}`;
